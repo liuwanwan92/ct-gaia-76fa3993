@@ -1,0 +1,36 @@
+// Copyright 2013, Beeri 15.  All rights reserved.
+// Author: Roman Gershman (romange@gmail.com)
+//
+syntax = "proto2";
+
+package util;
+
+message StatusCode {
+  enum Code {
+    OK = 0;
+    CANCELLED = 1;
+    NOT_IMPLEMENTED_ERROR = 2;
+    RUNTIME_ERROR = 3;
+    INTERNAL_ERROR = 4;
+    INVALID_ARGUMENT = 5;
+    IO_ERROR = 20;
+    IO_TIMEOUT = 21;
+
+    PARSE_ERROR = 31;
+
+    RPC_INVALID_METHOD = 43;
+    RPC_DEADLINE_EXCEEDED = 44;
+    RPC_CONNECTION_REFUSED = 45;
+    RPC_PARSE_ERROR = 46;
+    // 47
+    RPC_PROTOCOL_ERROR = 48;
+    // 49
+    RPC_APPLICATION_ERROR = 50;
+  }
+}
+
+message StatusProto {
+  required StatusCode.Code status_code = 1;
+  repeated string error_msg = 2;
+}
+
